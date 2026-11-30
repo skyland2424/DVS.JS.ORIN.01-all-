@@ -1,0 +1,34 @@
+{
+  "freeze": "Predeclared before direct-group output inspection and before descriptor inference.",
+  "semantic_gate": "Every archived scheduled ID/status/reason and membership digest unchanged, all three independent full tensors bitwise identical for every valid physical window and synthetic fixture. Exact post-filter event count; exact empty/malformed disposition. No relaxation after seeing outputs.",
+  "retrieval_gate": "Strict triton_fp32 only, fixed real independent five-row NRV gallery. Require identical valid query IDs and top1; report all full rankings, exact ties, score drift and disagreements. Diagnostic ranking only (single labeled reference site, no independent query labels).",
+  "numerical": {
+    "descriptor_atol": 5e-06,
+    "descriptor_rtol": 5e-05,
+    "unit_norm_atol": 1e-05,
+    "min_cosine": 0.999999,
+    "score_max_abs": 1e-05
+  },
+  "captures": {
+    "functional": {
+      "source": "nrv/data/functional/replay_frames.bin",
+      "golden_log": "nrv/results/functional_replay/windows.jsonl",
+      "source_sha256": "dd2fcc9737e39992bccbb350d579b27aa2ecf0c03e4c039c78ce865864dbc192",
+      "golden_log_sha256": "df143be29d6ff2c52778cebb203d7d2328a420b607cd0dd247310353c6e15905"
+    },
+    "operational_smoke": {
+      "source": "nrv/validation/recording_readiness/operational_smoke/checkpoint-01/replay_retained_frames.bin",
+      "golden_log": "nrv/validation/recording_readiness/smoke_gallery/checkpoint-01/windows.jsonl",
+      "source_sha256": "efe154e1a3708d4cf53b296c54c41f1aec775dae72dae4f0649dba096501eb40",
+      "golden_log_sha256": "a02aacd6ebb91282079a416ff189c97b1dca601ef7fd8ebc8ddecdaf67da9694"
+    },
+    "coexistence": {
+      "source": "nrv/backend_integration/live_coexistence/capture/replay_retained_frames.bin",
+      "golden_log": "nrv/backend_integration/live_coexistence/replay/windows.jsonl",
+      "source_sha256": "a961a74170e45868e93baf22285e5f7aff22f9f2bd437b941f92d8d81299f216",
+      "golden_log_sha256": "99c4c9369b01b9195f65aac08de2789f711a7d78f74c618ddcdde8d300b41c73"
+    }
+  },
+  "gallery_sha256": "b1257169153d41b9630d42a092d2734c66c750c519dd98d885dc425efa005319",
+  "installed_eventcv_extension_sha256": "c3215785ff064dfc4247adf676a346edd0c232e3a7dd81fc006a065083e59146"
+}

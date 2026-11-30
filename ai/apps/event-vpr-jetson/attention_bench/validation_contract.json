@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "freeze": "Declared before validation. One input at a time, eval/inference mode, TF32 and AMP disabled, existing weights; compare all candidate outputs to explicit eager FP32.",
+  "geometry": {"QKV_per_partition_b_h_n_d": [[768,4,25,8],[192,8,25,8],[48,16,25,8]], "partitions": ["window","grid"]},
+  "layer_sampling": "Morning query indices [0,floor((n-1)/4),floor((n-1)/2),floor(3*(n-1)/4),n-1]. Capture module inputs/outputs by hooks on eager forward only; replay each candidate on identical captured inputs.",
+  "layer_elementwise_atol": 0.00003,
+  "layer_elementwise_rtol": 0.0002,
+  "layer_relative_l2_max": 0.00002,
+  "descriptor_elementwise_atol": 0.000005,
+  "descriptor_elementwise_rtol": 0.00005,
+  "descriptor_unit_norm_atol": 0.00001,
+  "descriptor_cosine_min": 0.999999,
+  "all_gallery_scores_max_abs_error": 0.00001,
+  "ranks_and_quality": "Report exact top-1 agreement, top-50 membership and ordered-prefix agreement, all changed queries and exact float32 score ties; require identical top-1 and unchanged task Recall@1/5/10/50 counts for strict retrieval acceptance. Top-50 boundary flips additionally report baseline margin; label numerical ties separately without treating different IDs as identical.",
+  "rank_sort": "Descending float32 inner product, ties broken by stable original gallery order. Candidate queries are scored against candidate gallery descriptors.",
+  "copies": "Compare the batch-one eager rerun to the frozen externally verified archive separately from the candidate comparison."
+}
