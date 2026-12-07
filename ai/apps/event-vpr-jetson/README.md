@@ -1,6 +1,6 @@
 # Event-based visual place recognition on Jetson Orin
 
-This project evaluates EventGeM inference on Jetson Orin. A strict FP32 Triton attention kernel replaces the explicit attention operation. An optional front end builds the same ten-channel event representation directly from decoded event groups. A separate [projection-head study](pim_head/README.md) compares the Jetson GPU with a modeled LPDDR5 processing-in-memory controller.
+This project evaluates EventGeM inference on Jetson Orin. A strict FP32 Triton attention kernel replaces the explicit attention operation. An optional front end builds the same ten-channel event representation directly from decoded event groups. A separate [study of the global descriptor’s residual MLP after regional GeM pooling](pim_head/README.md) compares the Jetson GPU with a modeled LPDDR5 processing-in-memory controller.
 
 ## Repository guide
 

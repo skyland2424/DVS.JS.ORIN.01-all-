@@ -1,6 +1,28 @@
-# Can processing in memory speed up the EventGeM projection head?
+# Can processing in memory speed up EventGeM’s post-GeM global descriptor head?
 
-The final two EventGeM projections map 2,048 pooled features through 1,638 hidden values back to a 2,048-element descriptor. We compared moving those projections to a hypothetical LPDDR5 processing-in-memory (PIM) controller with running the same quantized head on the Jetson Orin Nano GPU. INT8 preserved all 98 of the FP32 shortlist-verified first matches. INT4 preserved Recall@1 (58/98) and changed four first matches, all on queries already missed by FP32.
+Our processing-in-memory (PIM) study targets the two fully connected layers of the **global place descriptor’s residual MLP**, immediately after regional GeM pooling and before gallery search. The pinned EventGeM implementation calls this module `ResidualHead(2048, 1638)` and loads its weights from `eventgem.pt`. It runs once per event window to produce one global descriptor. A reference descriptor can be computed when building the gallery and reused for many queries. [Upstream head loader](https://github.com/AdamDHines/Event-GeM/blob/6bb40e1ebd34b42bd95d95b5271d821243a3aeb0/eventgem/feature_extraction.py#L103-L121) · [Residual MLP definition](https://github.com/AdamDHines/Event-GeM/blob/6bb40e1ebd34b42bd95d95b5271d821243a3aeb0/eventgem/training/common.py#L89-L101)
+
+## Where the offload sits in EventGeM
+
+```mermaid
+flowchart TD
+    E["Event window and input representation"] --> F["SuperEvent backbone and feature pyramid"]
+    F --> P["Global branch: 4 × 4 regional GeM pooling"]
+    P --> X["One normalized 2,048-value vector x"]
+    X --> M["PIM target: two dense layers of the global residual MLP"]
+    M --> Z["CPU: output scale and bias, residual addition, L2 normalization"]
+    X -->|"residual x"| Z
+    Z --> G["Global descriptor search and top-50 shortlist"]
+    F --> L["Local branch: keypoints and local descriptors"]
+    L --> V["Local matching and geometric verification"]
+    G --> V
+```
+
+Regional GeM produces 16 blocks of 128 values from the shared feature map. For the quantized offload, the CPU prepares this pooled input. The proposed PIM controller executes `head.mlp[0]` (2,048 → 1,638), applies the hidden scaling, bias, ReLU and requantization, then executes `head.mlp[3]` (1,638 → 2,048). Dropout at index 2 is inactive during inference. The controller returns 2,048 INT32 row sums and the hidden activation scale. Each final row sum contributes to one coordinate of the global descriptor for that window. The CPU combines each sum with its scale and bias, adds the original pooled vector and L2-normalizes the result. The reported whole-head latency spans **pooled vector on GPU → normalized global descriptor on GPU**, including transfers and completion. Pooling precedes this timed interval. Gallery comparison and local verification follow descriptor extraction. [Upstream branch point](https://github.com/AdamDHines/Event-GeM/blob/6bb40e1ebd34b42bd95d95b5271d821243a3aeb0/eventgem/feature_extraction.py#L191-L204) · [Upstream head and global comparison](https://github.com/AdamDHines/Event-GeM/blob/6bb40e1ebd34b42bd95d95b5271d821243a3aeb0/eventgem/feature_extraction.py#L262-L270) · [Timed host boundary](jetson/endpoint.cpp)
+
+## Head-only results
+
+We compared the proposed LPDDR5-PIM controller with the same quantized head on the Jetson Orin Nano GPU. INT8 preserved all 98 of the FP32 shortlist-verified first matches. INT4 preserved Recall@1 (58/98) and changed four first matches, all on queries already missed by FP32.
 
 **The GPU remains the measured baseline.** The initial INT8 model left 60.6 µs for additional overhead. Chaining both projections reduced CPU-visible results from 118,784 to 8,196 bytes and allowed one completion per head. When we included real device publication, a blocking wakeup and explicit cache maintenance, the nominal INT8 advantage changed sign across sessions and INT4 lost in both. Publishing rows as they became ready saved less than 1 µs over holding them until the end. These findings concern the projection head. The existing camera collection and full-precision encoder are separate.
 
