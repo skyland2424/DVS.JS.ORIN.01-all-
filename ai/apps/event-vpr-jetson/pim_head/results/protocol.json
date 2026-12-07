@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "workload": "EventGeM final two-projection head, pooled GPU input to normalized GPU descriptor",
+  "timed_query_ids": [
+    "q0000",
+    "q0008",
+    "q0017",
+    "q0026",
+    "q0035",
+    "q0044",
+    "q0052",
+    "q0062",
+    "q0071",
+    "q0080",
+    "q0090",
+    "q0099"
+  ],
+  "precisions_bits": [
+    8,
+    4
+  ],
+  "device_clock_MHz": 800,
+  "active_banks_per_command_per_channel": 8,
+  "tile_fence_ns": 150,
+  "sessions": {
+    "timer_chaining": {
+      "first": {
+        "repetitions": 32,
+        "arms": [
+          "gpu",
+          "two_wakes",
+          "wide_pipeline",
+          "pipelined_divider",
+          "narrow_datapath"
+        ]
+      },
+      "repeat": {
+        "repetitions": 24,
+        "arms": [
+          "gpu",
+          "two_wakes",
+          "wide_pipeline",
+          "pipelined_divider",
+          "narrow_datapath"
+        ]
+      }
+    },
+    "device_completion": {
+      "first": {
+        "repetitions": 24,
+        "arms": [
+          "gpu",
+          "timer_copy/nominal",
+          "timer_hot/nominal",
+          "timer_ownership/nominal",
+          "standby_ack/nominal",
+          "standby_dirty/nominal",
+          "standby_ownership/nominal",
+          "mapped_dirty/nominal",
+          "standby_ownership/16B_div8",
+          "standby_ownership/wide"
+        ]
+      },
+      "repeat": {
+        "repetitions": 20,
+        "arms": [
+          "gpu",
+          "timer_copy/nominal",
+          "timer_hot/nominal",
+          "timer_ownership/nominal",
+          "standby_ack/nominal",
+          "standby_dirty/nominal",
+          "standby_ownership/nominal",
+          "mapped_dirty/nominal",
+          "standby_ownership/16B_div8",
+          "standby_ownership/wide"
+        ]
+      },
+      "compact_divider": {
+        "repetitions": 12,
+        "arms": [
+          "gpu",
+          "timer_ownership/32B_div26",
+          "standby_ownership/32B_div26",
+          "standby_ownership/nominal",
+          "standby_ownership/wide",
+          "standby_inclusive_ownership/nominal",
+          "standby_inclusive_ownership/wide"
+        ]
+      }
+    },
+    "row_publication": {
+      "first": {
+        "repetitions": 32,
+        "arms": [
+          "gpu",
+          "literal_row",
+          "streamed_burst",
+          "held_burst",
+          "streamed_coherent",
+          "streamed_launch",
+          "frozen_bulk"
+        ]
+      },
+      "repeat": {
+        "repetitions": 24,
+        "arms": [
+          "gpu",
+          "literal_row",
+          "streamed_burst",
+          "held_burst",
+          "streamed_coherent",
+          "streamed_launch",
+          "frozen_bulk"
+        ]
+      },
+      "masked_writes": {
+        "repetitions": 12,
+        "arms": [
+          "gpu",
+          "masked_row",
+          "streamed_burst",
+          "held_burst"
+        ]
+      }
+    }
+  }
+}

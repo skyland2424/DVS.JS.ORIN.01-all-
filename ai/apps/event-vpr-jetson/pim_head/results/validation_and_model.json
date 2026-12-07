@@ -1,0 +1,232 @@
+{
+  "dataset": {
+    "reference_windows": 311,
+    "reference_traverse": "Brisbane Sunset 2",
+    "query_windows": 98,
+    "query_traverse": "Brisbane Morning",
+    "positive_radius_m": 70,
+    "retrieval_protocol": "Top 50 by global distance, then frozen local geometric verification with the existing hybrid score."
+  },
+  "shortlist_retrieval": {
+    "fp32": {
+      "hits_at_k": {
+        "1": 58,
+        "5": 73,
+        "10": 76,
+        "50": 87
+      },
+      "different_first_ids_vs_fp32": 0,
+      "median_position_error_m": 13.334429726159279,
+      "over_1km": 27
+    },
+    "int8": {
+      "hits_at_k": {
+        "1": 58,
+        "5": 73,
+        "10": 77,
+        "50": 89
+      },
+      "different_first_ids_vs_fp32": 0,
+      "median_position_error_m": 13.334429726159279,
+      "over_1km": 27
+    },
+    "int4": {
+      "hits_at_k": {
+        "1": 58,
+        "5": 72,
+        "10": 77,
+        "50": 89
+      },
+      "different_first_ids_vs_fp32": 4,
+      "median_position_error_m": 13.334429726159279,
+      "over_1km": 27
+    }
+  },
+  "functional_validation_by_bits": {
+    "8": {
+      "checked_windows": 409,
+      "hidden_bytes_equal_per_window": 1638,
+      "exact_hidden_scales": 409,
+      "exact_final_row_sums": 837632,
+      "bitwise_descriptor_parity": true,
+      "all_zero_and_nearest_even_checks": true,
+      "exact_descriptors": 409,
+      "duplicate_or_missing_row_cannot_signal": true,
+      "logical_completions_per_head": 1,
+      "output_bursts_per_head": 256,
+      "two_projection_partial_bytes": 118784,
+      "one_completion_return_bytes": 8196
+    },
+    "4": {
+      "checked_windows": 409,
+      "hidden_bytes_equal_per_window": 819,
+      "exact_hidden_scales": 409,
+      "exact_final_row_sums": 837632,
+      "bitwise_descriptor_parity": true,
+      "all_zero_and_nearest_even_checks": true,
+      "exact_descriptors": 409,
+      "duplicate_or_missing_row_cannot_signal": true,
+      "logical_completions_per_head": 1,
+      "output_bursts_per_head": 256,
+      "two_projection_partial_bytes": 118784,
+      "one_completion_return_bytes": 8196
+    }
+  },
+  "modeled_controller_designs": {
+    "wide_pipeline": {
+      "row_initiation_ck": 1,
+      "divide_initiation_ck": 1,
+      "fabric_bytes_per_ck": 128,
+      "device_service_us": {
+        "8": 38.34625,
+        "4": 24.8425
+      }
+    },
+    "pipelined_divider": {
+      "row_initiation_ck": 1,
+      "divide_initiation_ck": 4,
+      "fabric_bytes_per_ck": 32,
+      "device_service_us": {
+        "8": 47.95125,
+        "4": 34.46125
+      }
+    },
+    "narrow_datapath": {
+      "row_initiation_ck": 4,
+      "divide_initiation_ck": 16,
+      "fabric_bytes_per_ck": 16,
+      "device_service_us": {
+        "8": 91.35,
+        "4": 77.1775
+      }
+    },
+    "half_bandwidth_slower_divider": {
+      "row_initiation_ck": 1,
+      "divide_initiation_ck": 8,
+      "fabric_bytes_per_ck": 16,
+      "device_service_us": {
+        "8": 61.225,
+        "4": 47.35
+      }
+    },
+    "compact_divider": {
+      "row_initiation_ck": 1,
+      "divide_initiation_ck": 26,
+      "fabric_bytes_per_ck": 32,
+      "device_service_us": {
+        "8": 93.25625,
+        "4": 79.72625
+      }
+    }
+  },
+  "row_schedule_by_bits": {
+    "8": {
+      "early": {
+        "device_us": 46.0,
+        "first_row_ready_us": 35.6,
+        "last_row_ready_us": 45.94625,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 35.6625,
+        "last_write_complete_us": 46.0
+      },
+      "bulk": {
+        "device_us": 46.136250000000004,
+        "first_row_ready_us": 35.6,
+        "last_row_ready_us": 45.94625,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 46.0025,
+        "last_write_complete_us": 46.136250000000004
+      },
+      "original_frozen": {
+        "device_us": 47.95125,
+        "first_row_ready_us": 45.225,
+        "last_row_ready_us": 47.78375,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 47.81875,
+        "last_write_complete_us": 47.95125
+      },
+      "masked_one_word_per_write": {
+        "device_us": 48.46875,
+        "first_row_ready_us": 35.6,
+        "last_row_ready_us": 48.41125,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 65568,
+        "first_write_complete_us": 35.65375,
+        "last_write_complete_us": 48.46875
+      }
+    },
+    "4": {
+      "early": {
+        "device_us": 32.34875,
+        "first_row_ready_us": 25.15875,
+        "last_row_ready_us": 32.31125,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 25.22125,
+        "last_write_complete_us": 32.34875
+      },
+      "bulk": {
+        "device_us": 32.48125,
+        "first_row_ready_us": 25.15875,
+        "last_row_ready_us": 32.31125,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 32.34875,
+        "last_write_complete_us": 32.48125
+      },
+      "original_frozen": {
+        "device_us": 34.46125,
+        "first_row_ready_us": 31.735,
+        "last_row_ready_us": 34.29375,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 8224,
+        "first_write_complete_us": 34.32875,
+        "last_write_complete_us": 34.46125
+      },
+      "masked_one_word_per_write": {
+        "device_us": 34.47875,
+        "first_row_ready_us": 25.15875,
+        "last_row_ready_us": 34.40375,
+        "return_payload_bytes": 8196,
+        "physical_return_write_bytes": 65568,
+        "first_write_complete_us": 25.212500000000002,
+        "last_write_complete_us": 34.47875
+      }
+    }
+  },
+  "observed_store_trace_by_bits": {
+    "8": {
+      "calls": 144,
+      "sleeping_calls": 144,
+      "median_rows_issued_before_last_ready": 1856.0,
+      "p95_issue_gate_lag_ns": 270.0
+    },
+    "4": {
+      "calls": 144,
+      "sleeping_calls": 144,
+      "median_rows_issued_before_last_ready": 1856.0,
+      "p95_issue_gate_lag_ns": 277.0
+    }
+  },
+  "cache_maintenance_microbenchmark_by_bits": {
+    "8": {
+      "paired_trials": 600,
+      "extra_mean_us": 3.305363333333333
+    },
+    "4": {
+      "paired_trials": 600,
+      "extra_mean_us": 3.207355
+    }
+  },
+  "initial_int8_focused_head_estimate": {
+    "estimated_head_mean_us": 149.8201857638889,
+    "modeled_device_us": 35.82875,
+    "measured_host_endpoint_us": 113.99143576388889,
+    "native_gpu_mean_us": 210.41877083333333,
+    "remaining_latency_budget_us": 60.59858506944444,
+    "scope": "Initial model with previsible partials. This budget preceded CPU result publication and device notification validation."
+  }
+}

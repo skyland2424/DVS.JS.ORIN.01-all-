@@ -1,6 +1,6 @@
 # Event-based visual place recognition on Jetson Orin
 
-This project compares two changes to EventGeM inference on Jetson Orin. A strict FP32 Triton attention kernel replaces the explicit attention operation. An optional front end builds the same ten-channel event representation directly from decoded event groups.
+This project evaluates EventGeM inference on Jetson Orin. A strict FP32 Triton attention kernel replaces the explicit attention operation. An optional front end builds the same ten-channel event representation directly from decoded event groups. A separate [projection-head study](pim_head/README.md) compares the Jetson GPU with a modeled LPDDR5 processing-in-memory controller.
 
 ## Repository guide
 
@@ -8,6 +8,7 @@ This project compares two changes to EventGeM inference on Jetson Orin. A strict
 |---|---|
 | `scripts/` | Brisbane route selection, post-head descriptor validation, retrieval evaluation, geometric verification and search benchmarks |
 | `attention_bench/` | Attention implementations, timing harness and numerical validation |
+| [pim_head/](pim_head/README.md) | INT8 and INT4 projection-head experiments, matched Jetson measurements and public controller model |
 | `nrv/adapter/` | Decoded-event windowing, EventCV reference path, direct C++ front end and inference entry point |
 | `nrv/paced_replay.py`, `nrv/frontend_bench/` | Paced replay comparison and separate CPU allocation measurements |
 | `nrv/validation/group_frontend/` | Tensor and retrieval checks, including a synthetic test covering all integer microsecond ages in a 50 ms window |
